@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Glow</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Glow</h1>
+      <p id="site"></p>
+    </div>
+    <label class="switch"><input type="checkbox" id="on"><span></span><b class="sr">On for this site</b></label>
+  </header>
+  <p id="blocked" hidden>Glow can't run on this page. If you just installed it, reload the tab and try again.</p>
+  <main id="controls">
+    <div class="row three" role="group" aria-label="Presets">
+      <button data-preset="dark">Dark scene</button>
+      <button data-preset="night">Night</button>
+      <button data-preset="focus">Focus</button>
+    </div>
+    <label class="check"><input type="checkbox" id="auto">Auto-lift dark scenes</label>
+    <p id="unreadable" hidden></p>
+    <label>Brightness <input type="range" name="brightness" step="5"><output></output></label>
+    <label>Lift shadows <input type="range" name="shadows" step="5"><output></output></label>
+    <label>Contrast <input type="range" name="contrast" step="5"><output></output></label>
+    <label>Warmth <input type="range" name="warmth" step="5"><output></output></label>
+    <label>Dim the rest <input type="range" name="dim" step="5"><output></output></label>
+    <label>Real brightness <input type="range" name="boost" step="5"><output></output></label>
+    <p id="helper-note" hidden></p>
+    <label>Border
+      <select name="border">
+        <option value="off">Off</option>
+        <option value="video">Colours from the video</option>
+        <option value="sunset">Sunset</option>
+        <option value="ocean">Ocean</option>
+        <option value="aurora">Aurora</option>
+        <option value="neon">Neon</option>
+        <option value="gold">Gold</option>
+        <option value="custom">My two colours</option>
+      </select>
+    </label>
+    <div id="custom" class="row">
+      <label class="check"><input type="color" name="borderA">First</label>
+      <label class="check"><input type="color" name="borderB">Second</label>
+    </div>
+    <label id="border-size">Border size <input type="range" name="borderSize" step="1"><output></output></label>
+    <button id="select" class="primary">Select an area</button>
+    <div class="row">
+      <button id="clear">Remove areas</button>
+      <button id="reset">Reset all</button>
+    </div>
+  </main>
+  <script src="settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
